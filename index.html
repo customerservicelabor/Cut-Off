@@ -1,718 +1,1121 @@
+
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8"/>
-  <meta name="viewport" content="width=device-width,initial-scale=1"/>
-  <title>Devoluções – Painel Executivo</title>
 
-  <!-- Chart.js + DataLabels (para escrever valores nas colunas) -->
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
 
-  <style>
-    :root{
-      --bg:#ffffff;
-      --card:#ffffff;
-      --line:#d8dee9;
-      --text:#111827;
-      --muted:#4b5563;
-      --shadow: 0 6px 24px rgba(16,24,40,.08);
+<title>Cut-Off – Painel Executivo</title>
 
-      --good:#16a34a;
-      --warn:#f59e0b;
-      --bad:#dc2626;
-      --brand:#1d4ed8;
+<style>
 
-      --radius:16px;
-    }
+/* ==========================================
+   IDENTIDADE VISUAL LABOR
+   ========================================== */
 
-    *{box-sizing:border-box}
-    body{
-      margin:0;
-      font-family: Segoe UI, Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-    }
+:root{
+  --bg:#FFFFFF;
+  --card:#E1E7EE;
+  --muted:#263A50;
+  --text:#101E30;
+  --line:#B9C7D6;
 
-    /* Fundo com imagem (opcional). Para ativar, basta manter body com data-bg="image" */
-    body[data-bg="image"]::before{
-      content:"";
-      position:fixed;
-      inset:0;
-      background-image:url("assets/capa-bi-01_NOVA LABOR.jpg");
-      background-size:cover;
-      background-position:center;
-      opacity:.18; /* ajuste aqui se quiser mais/menos visível */
-      pointer-events:none;
-      z-index:-1;
-    }
+  --blue-dark:#122E50;
+  --blue-royal:#2850F0;
+  --green:#64E678;
+  --pink:#FFD2F0;
 
-    .wrap{max-width:1280px;margin:0 auto;padding:18px}
+  --alert-red:#841F2D;
 
-    header{
-      display:flex;
-      gap:14px;
-      align-items:center;
-      justify-content:space-between;
-      flex-wrap:wrap;
-    }
-    .brand{display:flex;gap:12px;align-items:center}
-    .brand img{height:44px}
-    h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.2px}
-    .meta{color:var(--muted);font-size:12px}
-
-    .controls{display:flex;gap:10px;align-items:center}
-    .controls label{color:var(--muted);font-size:12px}
-    select{
-      background:var(--card);
-      color:var(--text);
-      border:1px solid var(--line);
-      padding:10px 14px;            /* maior */
-      border-radius:12px;
-      min-width:190px;              /* maior */
-      font-size:14px;               /* maior */
-      box-shadow: var(--shadow);
-    }
-
-    .grid{display:grid;gap:12px}
-
-    /* 4 KPIs grandes */
-    .kpis{grid-template-columns:repeat(4,minmax(220px,1fr))}
-    @media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}}
-    @media (max-width:620px){.kpis{grid-template-columns:1fr}}
-
-    .card{
-      background:var(--card);
-      border:1px solid var(--line);
-      border-radius:var(--radius);
-      padding:16px;
-      box-shadow: var(--shadow);
-    }
-    .kpi-title{color:var(--muted);font-size:12px;margin-bottom:8px}
-    .kpi-value{font-size:26px;font-weight:900;line-height:1.1}
-    .kpi-sub{color:var(--muted);font-size:12px;margin-top:8px}
-
-    /* Segunda linha de cards (valores pendente/resolvido / SLA / custo) */
-    .kpis2{grid-template-columns:repeat(4,minmax(220px,1fr))}
-    @media (max-width:980px){.kpis2{grid-template-columns:repeat(2,1fr)}}
-    @media (max-width:620px){.kpis2{grid-template-columns:1fr}}
-
-    .pill{
-      display:inline-block;
-      padding:4px 10px;
-      border-radius:999px;
-      border:1px solid var(--line);
-      color:var(--muted);
-      font-size:11px;
-      background:rgba(255,255,255,.7);
-    }
-
-    .row3{grid-template-columns:repeat(3,minmax(0,1fr))}
-    @media (max-width:980px){.row3{grid-template-columns:1fr}}
-
-    canvas{width:100% !important;height:300px !important}
-
-    .section-title{
-      display:flex;align-items:center;justify-content:space-between;gap:10px;
-      margin-bottom:8px;
-    }
-    .section-title .t{font-weight:800;font-size:13px;color:#111827}
-    .section-title .s{font-size:12px;color:var(--muted)}
-
-    /* Tabela + filtros */
-    .filters{
-      display:grid;
-      grid-template-columns: 1.2fr .8fr 1fr 1fr 1fr 1fr;
-      gap:10px;
-      margin:10px 0 14px;
-    }
-    @media (max-width:1100px){.filters{grid-template-columns:1fr 1fr}}
-    input, .sel{
-      background:#fff;
-      border:1px solid var(--line);
-      border-radius:12px;
-      padding:10px 12px;
-      font-size:13px;
-      box-shadow: var(--shadow);
-      width:100%;
-    }
-    .hint{color:var(--muted);font-size:12px}
-
-    table{width:100%;border-collapse:collapse}
-    th,td{padding:10px 8px;border-bottom:1px solid var(--line);font-size:12px;white-space:nowrap}
-    th{
-      color:var(--muted);
-      font-weight:700;
-      text-align:left;
-      cursor:pointer;
-      user-select:none;
-    }
-    th span{color:#9ca3af;font-weight:600;margin-left:6px}
-    a{color:var(--brand);text-decoration:none}
-    a:hover{text-decoration:underline}
-
-    .right{text-align:right}
-    .badge{
-      display:inline-block;padding:3px 8px;border-radius:999px;border:1px solid var(--line);font-size:11px;
-    }
-  </style>
-</head>
-
-<!-- fundo branco: deixe sem data-bg. fundo imagem: data-bg="image" -->
-<body data-bg="image">
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <!-- opcional -->
-        <img src="assets/logo-cs.png" alt="CS" onerror="this.style.display='none'"/>
-        <div>
-          <h1>Devoluções – Painel Executivo</h1>
-          <div class="meta">
-            <span class="pill">Base: Criação do ticket (mês)</span>
-            &nbsp;•&nbsp; Atualizado em <b id="updatedAt">—</b>
-          </div>
-        </div>
-      </div>
-
-      <div class="controls">
-        <label for="monthSelect">Mês</label>
-        <select id="monthSelect"></select>
-      </div>
-    </header>
-
-    <div style="height:14px"></div>
-
-    <!-- KPIs (4) -->
-    <section class="grid kpis">
-      <div class="card">
-        <div class="kpi-title">Qtd. Devoluções</div>
-        <div class="kpi-value" id="kpiQtd">—</div>
-        <div class="kpi-sub">Total de tickets no mês</div>
-      </div>
-      <div class="card">
-        <div class="kpi-title">R$ Devolvido</div>
-        <div class="kpi-value" id="kpiValor">—</div>
-        <div class="kpi-sub">Soma de “R$ NFD”</div>
-      </div>
-      <div class="card">
-        <div class="kpi-title">Pendentes</div>
-        <div class="kpi-value" id="kpiPend">—</div>
-        <div class="kpi-sub">Status ≠ Closed/Solved</div>
-      </div>
-      <div class="card">
-        <div class="kpi-title">Finalizados</div>
-        <div class="kpi-value" id="kpiFin">—</div>
-        <div class="kpi-sub">Status Closed/Solved</div>
-      </div>
-    </section>
-
-    <div style="height:12px"></div>
-
-    <!-- Cards substituindo o gráfico de status -->
-    <section class="grid kpis2">
-      <div class="card">
-        <div class="kpi-title">R$ Pendente</div>
-        <div class="kpi-value" id="kpiValorPend">—</div>
-        <div class="kpi-sub">Valor em tickets pendentes</div>
-      </div>
-      <div class="card">
-        <div class="kpi-title">R$ Resolvido</div>
-        <div class="kpi-value" id="kpiValorRes">—</div>
-        <div class="kpi-sub">Valor em tickets finalizados</div>
-      </div>
-      <div class="card">
-        <div class="kpi-title">SLA médio (dias)</div>
-        <div class="kpi-value" id="kpiSla">—</div>
-        <div class="kpi-sub">Média (Resolução - Criação)</div>
-      </div>
-      <div class="card">
-        <div class="kpi-title">Custo operacional (R$)</div>
-        <div class="kpi-value" id="kpiCusto">—</div>
-        <div class="kpi-sub">Tempo analista + frete (quando disponível)</div>
-      </div>
-    </section>
-
-    <div style="height:12px"></div>
-
-    <!-- Gráficos -->
-    <section class="grid row3">
-      <div class="card">
-        <div class="section-title">
-          <div class="t">Motivo (macro) — Qtd</div>
-          <div class="s">com valores nas colunas</div>
-        </div>
-        <canvas id="chMotivo"></canvas>
-      </div>
-
-      <div class="card">
-        <div class="section-title">
-          <div class="t">Top 5 Submotivos — Qtd</div>
-          <div class="s">com valores nas colunas</div>
-        </div>
-        <canvas id="chSub"></canvas>
-      </div>
-
-      <div class="card">
-        <div class="section-title">
-          <div class="t">Devoluções por dia — Qtd</div>
-          <div class="s">dia do mês (criação do ticket)</div>
-        </div>
-        <canvas id="chDia"></canvas>
-      </div>
-    </section>
-
-    <div style="height:14px"></div>
-
-    <!-- Tabela completa do mês + filtros -->
-    <section class="card">
-      <div class="section-title">
-        <div class="t">Devoluções registradas no mês</div>
-        <div class="s"><span id="tableCount">0</span> registros</div>
-      </div>
-
-      <div class="filters">
-        <input id="fDate" placeholder="Data (YYYY-MM-DD) ex: 2025-12-23" />
-        <input id="fMin" placeholder="Valor mínimo (ex: 500)" />
-        <select id="fMotivo" class="sel"></select>
-        <select id="fSubmotivo" class="sel"></select>
-        <select id="fStatus" class="sel"></select>
-        <select id="fTransp" class="sel"></select>
-      </div>
-      <div class="hint">Dica: você pode ordenar clicando no cabeçalho da coluna.</div>
-
-      <div style="overflow:auto;margin-top:10px">
-        <table>
-          <thead>
-            <tr>
-              <th data-key="created_date">Criação <span id="s_created_date"></span></th>
-              <th data-key="ticket_id">Ticket <span id="s_ticket_id"></span></th>
-              <th data-key="nf">NF <span id="s_nf"></span></th>
-              <th data-key="valor" class="right">Valor (R$) <span id="s_valor"></span></th>
-              <th data-key="motivo_macro">Motivo <span id="s_motivo_macro"></span></th>
-              <th data-key="submotivo">Submotivo <span id="s_submotivo"></span></th>
-              <th data-key="status_ticket">Status <span id="s_status_ticket"></span></th>
-              <th data-key="transportador">Transportador <span id="s_transportador"></span></th>
-              <th data-key="resolved_at">Resolução <span id="s_resolved_at"></span></th>
-              <th data-key="sla_days" class="right">SLA (dias) <span id="s_sla_days"></span></th>
-              <th data-key="custo_operacional" class="right">Custo (R$) <span id="s_custo_operacional"></span></th>
-            </tr>
-          </thead>
-          <tbody id="tbody"></tbody>
-        </table>
-      </div>
-    </section>
-  </div>
-
-<script>
-  Chart.register(ChartDataLabels);
-
-  const fmtBRL = new Intl.NumberFormat('pt-BR', { style:'currency', currency:'BRL' });
-  const ZENDESK_BASE = "https://suporte.laborhs.com.br/hc/pt-br/requests/";
-
-  let DB = null;
-  let month = null;
-
-  let charts = {};
-  let sortState = { key: "created_date", dir: "desc" };
-  let currentRows = [];
-
-  function destroyChart(id){
-    if(charts[id]){ charts[id].destroy(); charts[id] = null; }
-  }
-
-  function isFinalizado(status){
-    const s = String(status||"").toLowerCase();
-    return s === "closed" || s === "solved";
-  }
-
-  function toNumber(v){
-  if(v === null || v === undefined) return 0;
-
-  let s = String(v).trim();
-
-  if(!s) return 0;
-
-  // remove moeda e espaços
-  s = s.replace(/[R$\s]/g, "");
-
-  const hasComma = s.includes(",");
-  const hasDot   = s.includes(".");
-
-  // pt-BR: 1.234,56
-  if(hasComma && hasDot){
-    s = s.replace(/\./g, "").replace(",", ".");
-    const n = Number(s);
-    return Number.isFinite(n) ? n : 0;
-  }
-
-  // pt-BR simples: 1234,56
-  if(hasComma && !hasDot){
-    s = s.replace(",", ".");
-    const n = Number(s);
-    return Number.isFinite(n) ? n : 0;
-  }
-
-  // padrão US: 1234.56  OU  milhar: 1.234
-  if(!hasComma && hasDot){
-    if(/\.\d{3}$/.test(s)){
-      s = s.replace(/\./g, "");
-    }
-    const n = Number(s);
-    return Number.isFinite(n) ? n : 0;
-  }
-
-  const n = Number(s);
-  return Number.isFinite(n) ? n : 0;
+  --table-head:#122E50;
+  --table-even:#D7E0E9;
+  --table-hover:#CBD6E2;
 }
 
+*{
+  box-sizing:border-box;
+}
 
-  function parseDate(d){
-    // espera YYYY-MM-DD
-    if(!d) return null;
-    const t = String(d).trim();
-    const m = t.match(/^(\d{4})-(\d{2})-(\d{2})/);
-    if(!m) return null;
-    return new Date(`${m[1]}-${m[2]}-${m[3]}T00:00:00`);
+body{
+  margin:0;
+  font-family:Segoe UI,Roboto,Arial,sans-serif;
+  background:#FFFFFF;
+  color:var(--text);
+}
+
+.wrap{
+  max-width:1440px;
+  margin:0 auto;
+  padding:26px 28px;
+}
+
+/* ==========================================
+   CABEÇALHO
+   ========================================== */
+
+.header{
+  display:grid;
+  grid-template-columns:155px minmax(0,1fr) auto;
+  align-items:center;
+  gap:24px;
+  padding:0 0 18px;
+  border-bottom:1px solid var(--line);
+  background:#FFFFFF;
+}
+
+/* LOGOTIPO LABOR */
+
+.brand{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:#FFFFFF;
+  border-right:1px solid var(--line);
+  padding-right:22px;
+}
+
+.brand img{
+  display:block;
+  width:126px;
+  max-width:100%;
+  height:auto;
+  background:#FFFFFF;
+  filter:none;
+  mix-blend-mode:normal;
+  opacity:1;
+}
+
+/* TÍTULO */
+
+.title-block{
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+
+h1{
+  margin:0;
+  font-size:25px;
+  font-weight:750;
+  letter-spacing:-.45px;
+  line-height:1.25;
+  color:var(--blue-dark);
+}
+
+.sub{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:600;
+  margin-top:6px;
+}
+
+/* ==========================================
+   OBJETIVO FINANCEIRO
+   ========================================== */
+
+.objective{
+  font-size:12px;
+  font-weight:600;
+  color:var(--muted);
+  white-space:nowrap;
+  text-align:right;
+  background:var(--card);
+  border:1px solid var(--line);
+  padding:12px 16px;
+  border-radius:10px;
+}
+
+.objective b{
+  display:block;
+  color:var(--blue-dark);
+  font-size:19px;
+  font-weight:750;
+  margin-top:3px;
+}
+
+/* ==========================================
+   INDICADORES PRINCIPAIS
+   ========================================== */
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px;
+  margin-top:20px;
+}
+
+.card{
+  min-width:0;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:17px;
+  box-shadow:0 2px 6px rgba(18,46,80,.06);
+}
+
+.card.kpi{
+  background:var(--card);
+  border:1px solid var(--line);
+  border-top:3px solid var(--blue-dark);
+}
+
+.kpi-title{
+  color:var(--muted);
+  font-size:12px;
+  font-weight:650;
+}
+
+.kpi-value{
+  color:var(--blue-dark);
+  font-size:clamp(17px,1.65vw,24px);
+  margin-top:9px;
+  font-weight:800;
+  letter-spacing:-.3px;
+  font-variant-numeric:tabular-nums;
+  white-space:nowrap;
+}
+
+/* INDICADOR CRÍTICO */
+
+#kpis .card.kpi:nth-child(4) .kpi-value{
+  color:var(--alert-red);
+}
+
+/* ==========================================
+   ORGANIZAÇÃO DOS QUADROS
+   ========================================== */
+
+.row{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1.65fr);
+  gap:14px;
+  margin-top:14px;
+}
+
+.card.region{
+  background:var(--card);
+  border:1px solid var(--line);
+}
+
+.section-title{
+  margin:0 0 12px;
+  font-size:15px;
+  font-weight:750;
+  color:var(--blue-dark);
+}
+
+/* ==========================================
+   TABELAS
+   ========================================== */
+
+table{
+  width:100%;
+  border-collapse:collapse;
+}
+
+th,td{
+  padding:10px 8px;
+  border-bottom:1px solid var(--line);
+  font-size:12px;
+  white-space:nowrap;
+  font-variant-numeric:tabular-nums;
+}
+
+th{
+  background:var(--table-head);
+  color:#FFFFFF;
+  text-align:left;
+  font-weight:650;
+}
+
+td{
+  color:var(--text);
+  font-weight:500;
+}
+
+th:not(:first-child),
+td:not(:first-child){
+  text-align:right;
+}
+
+tbody tr:nth-child(even){
+  background:var(--table-even);
+}
+
+tbody tr:hover{
+  background:var(--table-hover);
+}
+
+tbody tr:last-child td{
+  border-bottom:0;
+}
+
+#ufTable thead th{
+  position:sticky;
+  top:0;
+  z-index:1;
+}
+
+/* PREVISÃO DE JANEIRO */
+
+#ufTable tbody td:nth-child(7){
+  color:var(--alert-red);
+  font-weight:700;
+}
+
+#ufTable thead th:nth-child(7){
+  color:#FFFFFF;
+}
+
+/* ==========================================
+   BARRAS DE DESEMPENHO
+   ========================================== */
+
+.bar{
+  height:8px;
+  background:#B9C7D6;
+  border-radius:999px;
+  overflow:hidden;
+  margin:5px 0;
+}
+
+.bar span{
+  display:block;
+  height:100%;
+  background:#2850B4;
+  border-radius:999px;
+}
+
+/* RESUMO HISTÓRICO - DEGRADÊ ORIGINAL */
+
+#yearChart .bar span{
+  background:linear-gradient(
+    90deg,
+    #60a5fa,
+    #22c55e
+  );
+}
+
+/* ENTREGAS POR REGIÃO */
+
+#regioesTable .bar{
+  min-width:45px;
+}
+
+#regioesTable .bar span{
+  background:#2850B4;
+}
+
+.mini{
+  font-size:11px;
+  color:var(--muted);
+  font-weight:600;
+  line-height:1.5;
+}
+
+/* ==========================================
+   FILTROS E ORDENAÇÃO
+   ========================================== */
+
+.toolbar{
+  display:flex;
+  gap:10px;
+  margin-bottom:12px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+.toolbar input,
+.toolbar select,
+.toolbar button{
+  background:#FFFFFF;
+  border:1px solid #A5B5C7;
+  color:var(--text);
+  padding:9px 11px;
+  border-radius:7px;
+  font-size:12px;
+  font-weight:600;
+  font-family:inherit;
+}
+
+.toolbar input{
+  width:200px;
+}
+
+.toolbar input::placeholder{
+  color:var(--muted);
+  opacity:1;
+}
+
+.toolbar select{
+  min-width:220px;
+}
+
+.toolbar button{
+  cursor:pointer;
+  user-select:none;
+}
+
+.toolbar button:hover{
+  background:#D7E0E9;
+}
+
+.toolbar :focus-visible{
+  outline:2px solid var(--blue-royal);
+  outline-offset:2px;
+}
+
+/* ==========================================
+   LINK PARA BASE DE DADOS
+   ========================================== */
+
+.footer-link{
+  margin-top:16px;
+  padding:12px 14px;
+  border:1px solid var(--line);
+  border-radius:10px;
+  font-size:12px;
+  color:var(--muted);
+  font-weight:600;
+  background:var(--card);
+}
+
+.footer-link a{
+  color:#173A91;
+  text-decoration:none;
+  overflow-wrap:anywhere;
+}
+
+.footer-link a:hover{
+  text-decoration:underline;
+}
+
+/* ==========================================
+   RESPONSIVIDADE
+   ========================================== */
+
+@media(max-width:1100px){
+
+  .row{
+    grid-template-columns:1fr;
   }
 
-  function parseResolvedISO(dt){
-    // exemplo: 2025-10-30T09:04:51
-    if(!dt) return null;
-    const t = String(dt).trim();
-    const d = new Date(t);
-    return isNaN(d.getTime()) ? null : d;
+  .grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
   }
 
-  function daysDiff(a,b){
-    return Math.round((b.getTime()-a.getTime())/(1000*60*60*24));
+  .kpi-value{
+    font-size:23px;
   }
 
-  function monthKeyFromCreated(created_date){
-    const m = String(created_date||"").slice(0,7);
-    return /^\d{4}-\d{2}$/.test(m) ? m : null;
+}
+
+@media(max-width:650px){
+
+  .wrap{
+    padding:16px;
   }
 
-  function uniqueSorted(arr){
-    return Array.from(new Set(arr)).filter(Boolean).sort((a,b)=>a.localeCompare(b));
+  .header{
+    grid-template-columns:100px minmax(0,1fr);
+    gap:12px;
   }
 
-  function aggregateCount(rows, key){
-    const map = new Map();
-    for(const r of rows){
-      const k = (r[key] ?? "").toString().trim();
-      if(!k) continue;
-      map.set(k, (map.get(k)||0) + 1);
-    }
-    return Array.from(map.entries())
-      .map(([label,value])=>({label,value}))
-      .sort((a,b)=>b.value-a.value);
+  .brand{
+    padding-right:12px;
   }
 
-  function aggregateByDay(rows){
-    const map = new Map();
-    for(const r of rows){
-      const d = String(r.created_date||"").slice(0,10);
-      if(!/^\d{4}-\d{2}-\d{2}$/.test(d)) continue;
-      map.set(d, (map.get(d)||0)+1);
-    }
-    return Array.from(map.entries())
-      .map(([day,qtd])=>({day,qtd}))
-      .sort((a,b)=>a.day.localeCompare(b.day));
+  .objective{
+    grid-column:1/-1;
+    text-align:left;
   }
 
-  function buildBarWithLabels(canvasId, labels, values){
-    destroyChart(canvasId);
-    charts[canvasId] = new Chart(document.getElementById(canvasId), {
-      type: 'bar',
-      data: { labels, datasets: [{ data: values }] },
-      options: {
-        responsive:true,
-        plugins:{
-          legend:{display:false},
-          datalabels:{
-            anchor:'end',
-            align:'end',
-            formatter:(v)=> v,
-            color:'#111827',
-            font:{weight:'700'}
-          },
-          tooltip:{enabled:true}
-        },
-        scales:{
-          x:{ ticks:{ color:'#374151' }, grid:{ color:'rgba(0,0,0,.06)' } },
-          y:{ ticks:{ color:'#374151' }, grid:{ color:'rgba(0,0,0,.06)' }, beginAtZero:true }
-        }
-      }
-    });
+  .objective b{
+    display:inline;
+    margin-left:8px;
   }
 
-  function buildLineWithLabels(canvasId, labels, values){
-    destroyChart(canvasId);
-    charts[canvasId] = new Chart(document.getElementById(canvasId), {
-      type:'line',
-      data:{ labels, datasets:[{ data:values, tension:.25, pointRadius:4 }] },
-      options:{
-        plugins:{
-          legend:{display:false},
-          datalabels:{
-            anchor:'end',
-            align:'top',
-            formatter:(v)=> v,
-            color:'#111827',
-            font:{weight:'700'}
-          }
-        },
-        scales:{
-          x:{ ticks:{ color:'#374151' }, grid:{ color:'rgba(0,0,0,.06)' } },
-          y:{ ticks:{ color:'#374151' }, grid:{ color:'rgba(0,0,0,.06)' }, beginAtZero:true }
-        }
-      }
-    });
+  h1{
+    font-size:20px;
   }
 
-  function fillSelect(id, options, placeholder){
-    const el = document.getElementById(id);
-    const first = `<option value="">${placeholder}</option>`;
-    el.innerHTML = first + options.map(o => `<option value="${escapeHtml(o)}">${escapeHtml(o)}</option>`).join('');
+  .kpi-value{
+    font-size:clamp(14px,3.8vw,21px);
   }
 
-  function escapeHtml(s){
-    return String(s??"")
-      .replaceAll("&","&amp;")
-      .replaceAll("<","&lt;")
-      .replaceAll(">","&gt;")
-      .replaceAll('"',"&quot;");
+  .card{
+    padding:12px;
   }
 
-  function applyKPIs(rows){
-    const qtd = rows.length;
-    const valorTotal = rows.reduce((acc,r)=>acc + toNumber(r.valor),0);
-
-    const pend = rows.filter(r=>!isFinalizado(r.status_ticket));
-    const fin  = rows.filter(r=> isFinalizado(r.status_ticket));
-
-    const pendQtd = pend.length;
-    const finQtd  = fin.length;
-
-    const valorPend = pend.reduce((acc,r)=>acc + toNumber(r.valor),0);
-    const valorRes  = fin.reduce((acc,r)=>acc + toNumber(r.valor),0);
-
-    // SLA médio: só tickets que possuem resolved_at válido
-    const slaVals = rows
-      .map(r => r.sla_days)
-      .filter(v => Number.isFinite(v));
-
-    const slaMed = slaVals.length ? (slaVals.reduce((a,b)=>a+b,0) / slaVals.length) : null;
-
-    const custoVals = rows
-      .map(r => toNumber(r.custo_operacional))
-      .filter(v => v > 0);
-    const custoTotal = custoVals.reduce((a,b)=>a+b,0);
-
-    document.getElementById('kpiQtd').textContent = qtd;
-    document.getElementById('kpiValor').textContent = fmtBRL.format(valorTotal);
-    document.getElementById('kpiPend').textContent = pendQtd;
-    document.getElementById('kpiFin').textContent  = finQtd;
-
-    document.getElementById('kpiValorPend').textContent = fmtBRL.format(valorPend);
-    document.getElementById('kpiValorRes').textContent  = fmtBRL.format(valorRes);
-
-    document.getElementById('kpiSla').textContent = (slaMed==null) ? "—" : slaMed.toFixed(1);
-    document.getElementById('kpiCusto').textContent = (custoTotal>0) ? fmtBRL.format(custoTotal) : "—";
+  .grid{
+    gap:9px;
   }
 
-  function applyCharts(rows){
-    // Motivo macro
-    const motivo = aggregateCount(rows, "motivo_macro");
-    buildBarWithLabels("chMotivo", motivo.map(x=>x.label), motivo.map(x=>x.value));
-
-    // Submotivo Top 5
-    const sub = aggregateCount(rows, "submotivo").slice(0,5);
-    buildBarWithLabels("chSub", sub.map(x=>x.label), sub.map(x=>x.value));
-
-    // Por dia (qtd)
-    const byDay = aggregateByDay(rows);
-    buildLineWithLabels("chDia", byDay.map(x=>x.day.slice(8,10)), byDay.map(x=>x.qtd));
+  .toolbar input,
+  .toolbar select{
+    width:100%;
+    min-width:0;
   }
 
-  function buildFilterLists(rows){
-    fillSelect("fMotivo", uniqueSorted(rows.map(r=>r.motivo_macro)), "Motivo (todos)");
-    fillSelect("fSubmotivo", uniqueSorted(rows.map(r=>r.submotivo)), "Submotivo (todos)");
-    fillSelect("fStatus", uniqueSorted(rows.map(r=>r.status_ticket)), "Status (todos)");
-    fillSelect("fTransp", uniqueSorted(rows.map(r=>r.transportador)), "Transportador (todos)");
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+  <!-- ======================================
+       CABEÇALHO
+       ====================================== -->
+
+  <div class="header">
+
+    <div class="brand">
+
+      <img
+        src="./Logo Labor Import.webp"
+        alt="Labor Health Supply – Uma empresa Bunzl"
+      />
+
+    </div>
+
+    <div class="title-block">
+
+      <h1>Cut-Off – Painel Executivo</h1>
+
+      <div class="sub">
+
+        Última atualização:
+        <span id="updatedAt">—</span>
+
+      </div>
+
+    </div>
+
+    <div class="objective">
+
+      Objetivo:
+
+      <b>R$ 8.756.000,00</b>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================
+       INDICADORES PRINCIPAIS
+       ====================================== -->
+
+  <div class="grid" id="kpis"></div>
+
+  <div class="row">
+
+    <!-- RESUMO HISTÓRICO -->
+
+    <div class="card">
+
+      <div class="section-title">
+
+        Resumo histórico – (anos anteriores)
+
+      </div>
+
+      <div id="yearChart"></div>
+
+    </div>
+
+    <!-- ENTREGAS POR REGIÃO -->
+
+    <div class="card region">
+
+      <div class="section-title">
+
+        Entregas por Região
+
+      </div>
+
+      <div style="overflow:auto">
+
+        <table id="regioesTable">
+
+          <thead>
+
+            <tr>
+
+              <th>Região</th>
+
+              <th>Faturado</th>
+
+              <th>Entregue</th>
+
+              <th>%</th>
+
+              <th>Pendente</th>
+
+              <th>Prev. Dez</th>
+
+              <th>Prev. Jan</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody></tbody>
+
+        </table>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================
+       DETALHAMENTO POR UF
+       ====================================== -->
+
+  <div class="card" style="margin-top:14px">
+
+    <div class="section-title">
+
+      Detalhamento por UF
+
+    </div>
+
+    <div class="toolbar">
+
+      <input
+        id="ufSearch"
+        placeholder="Pesquisar UF (ex: SP)"
+      />
+
+      <select id="ufSort">
+
+        <option value="ValorFaturado">
+
+          Ordenar por: Valor faturado
+
+        </option>
+
+        <option value="ValorEntregue">
+
+          Ordenar por: Valor entregue
+
+        </option>
+
+        <option value="Pendente">
+
+          Ordenar por: Pendente
+
+        </option>
+
+        <option value="PrevDez">
+
+          Ordenar por: Previsto Dez
+
+        </option>
+
+        <option value="PrevJan">
+
+          Ordenar por: Previsto Jan
+
+        </option>
+
+      </select>
+
+      <button
+        id="ufDir"
+        type="button"
+        aria-label="Alternar direção"
+      >
+
+        Descendente
+
+      </button>
+
+    </div>
+
+    <div style="overflow:auto;max-height:520px">
+
+      <table id="ufTable">
+
+        <thead>
+
+          <tr>
+
+            <th>UF</th>
+
+            <th>Valor faturado</th>
+
+            <th>Valor entregue</th>
+
+            <th>% entregue</th>
+
+            <th>Pendente</th>
+
+            <th>Previsto Dez</th>
+
+            <th>Previsto Jan</th>
+
+          </tr>
+
+        </thead>
+
+        <tbody></tbody>
+
+      </table>
+
+    </div>
+
+  </div>
+
+  <!-- ======================================
+       LINK PARA PLANILHA
+       ====================================== -->
+
+  <div class="footer-link">
+
+    Para mais detalhes acessar o link:
+
+    <br/>
+
+    <a
+      href="https://bunzlbr-my.sharepoint.com/:x:/r/personal/fernando_milani_laborhs_com_br/Documents/Cut-off%202025/CUT%20OFF%202025.xlsx?d=w7a08996d21e646f6ad8d3d14996f3dea&csf=1&web=1&e=9L7Gx4"
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+
+      Acessar base de acompanhamento – Cut-Off
+
+    </a>
+
+  </div>
+
+</div>
+
+<script>
+
+/* ==========================================
+   FORMATAÇÃO DOS VALORES
+   ========================================== */
+
+const brl = v =>
+  Number(v || 0).toLocaleString('pt-BR',{
+    style:'currency',
+    currency:'BRL'
+  });
+
+const pct = (a,b) =>
+  b
+    ? ((a/b)*100).toFixed(2).replace('.',',')+'%'
+    : '0,00%';
+
+/* ==========================================
+   VARIÁVEIS DE CONTROLE
+   ========================================== */
+
+let ufData = [];
+let ufView = [];
+
+let sortKey = 'ValorFaturado';
+let sortDir = 'desc';
+
+/* ==========================================
+   FILTROS E ORDENAÇÃO POR UF
+   ========================================== */
+
+function applyUFView(){
+
+  const term = (
+    document.getElementById('ufSearch').value || ''
+  ).toUpperCase().trim();
+
+  const filtered = term
+
+    ? ufData.filter(u =>
+        String(u.UF || '')
+          .toUpperCase()
+          .includes(term)
+      )
+
+    : [...ufData];
+
+  filtered.sort((x,y)=>{
+
+    const ax = Number(x?.[sortKey] || 0);
+
+    const ay = Number(y?.[sortKey] || 0);
+
+    return sortDir === 'asc'
+      ? ax-ay
+      : ay-ax;
+
+  });
+
+  ufView = filtered;
+
+  renderUFTable(ufView);
+
+}
+
+/* ==========================================
+   CARREGAMENTO DO JSON
+   ========================================== */
+
+async function load(){
+
+  const r = await fetch(
+
+    './data.json?v='+Date.now(),
+
+    {cache:'no-store'}
+
+  );
+
+  if(!r.ok){
+
+    throw new Error(
+
+      'Não foi possível carregar o arquivo data.json'
+
+    );
+
   }
 
-  function applyFilters(rows){
-    const date = document.getElementById("fDate").value.trim();
-    const minV = toNumber(document.getElementById("fMin").value);
-    const motivo = document.getElementById("fMotivo").value;
-    const sub = document.getElementById("fSubmotivo").value;
-    const st = document.getElementById("fStatus").value;
-    const tr = document.getElementById("fTransp").value;
+  const d = await r.json();
 
-    return rows.filter(r=>{
-      if(date && String(r.created_date).slice(0,10) !== date) return false;
-      if(minV && toNumber(r.valor) < minV) return false;
-      if(motivo && r.motivo_macro !== motivo) return false;
-      if(sub && r.submotivo !== sub) return false;
-      if(st && r.status_ticket !== st) return false;
-      if(tr && r.transportador !== tr) return false;
-      return true;
-    });
+  /* DATA DE ATUALIZAÇÃO */
+
+  document.getElementById(
+
+    'updatedAt'
+
+  ).textContent = d.updated_at;
+
+  /* ========================================
+     INDICADORES PRINCIPAIS
+     ======================================== */
+
+  document.getElementById('kpis').innerHTML = [
+
+    [
+      'Valor faturado (Dez)',
+      d.kpis.valor_faturado_dez
+    ],
+
+    [
+      'Valor entregue (Dez)',
+      d.kpis.valor_entregue_dez
+    ],
+
+    [
+      'Não expedido',
+      d.kpis.nao_expedido
+    ],
+
+    [
+      'Não entregue',
+      d.kpis.nao_entregue
+    ]
+
+  ].map((k,i)=>`
+
+    <div class="card kpi ${i===3?'alert':''}">
+
+      <div class="kpi-title">
+
+        ${k[0]}
+
+      </div>
+
+      <div class="kpi-value">
+
+        ${brl(k[1])}
+
+      </div>
+
+    </div>
+
+  `).join('');
+
+  /* ========================================
+     HISTÓRICO DE DEZEMBRO
+     ======================================== */
+
+  document.getElementById(
+
+    'yearChart'
+
+  ).innerHTML = d.historico_dezembro.map(a=>{
+
+    const total = a.entregue + a.nao_entregue;
+
+    const w = total
+
+      ? (a.entregue/total)*100
+
+      : 0;
+
+    return `
+
+      <div style="margin-bottom:12px">
+
+        <b style="color:#122E50;font-size:13px">
+
+          ${a.ano}
+
+        </b>
+
+        <div class="bar">
+
+          <span style="width:${w}%"></span>
+
+        </div>
+
+        <div class="mini">
+
+          Entregue ${brl(a.entregue)}
+
+          • Não entregue ${brl(a.nao_entregue)}
+
+          • Total ${brl(total)}
+
+        </div>
+
+      </div>
+
+    `;
+
+  }).join('');
+
+  /* ========================================
+     ENTREGAS POR REGIÃO
+     ======================================== */
+
+  document.querySelector(
+
+    '#regioesTable tbody'
+
+  ).innerHTML = d.regioes.map(r=>{
+
+    const p = r.valor_faturado
+
+      ? r.valor_entregue/r.valor_faturado
+
+      : 0;
+
+    return `
+
+      <tr>
+
+        <td>
+
+          <b>${r.regiao}</b>
+
+        </td>
+
+        <td>
+
+          ${brl(r.valor_faturado)}
+
+        </td>
+
+        <td>
+
+          ${brl(r.valor_entregue)}
+
+        </td>
+
+        <td>
+
+          ${pct(
+
+            r.valor_entregue,
+
+            r.valor_faturado
+
+          )}
+
+          <div class="bar">
+
+            <span style="width:${p*100}%"></span>
+
+          </div>
+
+        </td>
+
+        <td>
+
+          ${brl(r.valor_pendente)}
+
+        </td>
+
+        <td>
+
+          ${brl(r.previsto_dez)}
+
+        </td>
+
+        <td>
+
+          ${brl(r.previsto_jan)}
+
+        </td>
+
+      </tr>
+
+    `;
+
+  }).join('');
+
+  /* BASE POR UF */
+
+  ufData = d.uf || [];
+
+  applyUFView();
+
+}
+
+/* ==========================================
+   RENDERIZAÇÃO DA TABELA POR UF
+   ========================================== */
+
+function renderUFTable(data){
+
+  document.querySelector(
+
+    '#ufTable tbody'
+
+  ).innerHTML = data.map(u=>`
+
+    <tr>
+
+      <td>
+
+        <b>${u.UF}</b>
+
+      </td>
+
+      <td>
+
+        ${brl(u.ValorFaturado)}
+
+      </td>
+
+      <td>
+
+        ${brl(u.ValorEntregue)}
+
+      </td>
+
+      <td>
+
+        ${pct(
+
+          u.ValorEntregue,
+
+          u.ValorFaturado
+
+        )}
+
+      </td>
+
+      <td>
+
+        ${brl(u.Pendente)}
+
+      </td>
+
+      <td>
+
+        ${brl(u.PrevDez)}
+
+      </td>
+
+      <td>
+
+        ${brl(u.PrevJan)}
+
+      </td>
+
+    </tr>
+
+  `).join('');
+
+}
+
+/* ==========================================
+   EVENTOS DOS FILTROS
+   ========================================== */
+
+document.addEventListener('input',e=>{
+
+  if(e.target.id === 'ufSearch'){
+
+    applyUFView();
+
   }
 
-  function sortRows(rows){
-    const { key, dir } = sortState;
-    const mult = dir === "asc" ? 1 : -1;
+});
 
-    return [...rows].sort((a,b)=>{
-      const va = a[key];
-      const vb = b[key];
+document.addEventListener('change',e=>{
 
-      // numéricos
-      if(key === "valor" || key === "sla_days" || key === "custo_operacional"){
-        return (toNumber(va) - toNumber(vb)) * mult;
-      }
+  if(e.target.id === 'ufSort'){
 
-      // datas
-      if(key === "created_date" || key === "resolved_at"){
-        return String(va||"").localeCompare(String(vb||"")) * mult;
-      }
+    sortKey = e.target.value;
 
-      // texto
-      return String(va||"").localeCompare(String(vb||""), "pt-BR") * mult;
-    });
+    applyUFView();
+
   }
 
-  function setSortIndicators(){
-    document.querySelectorAll("th[data-key]").forEach(th=>{
-      const k = th.getAttribute("data-key");
-      const span = document.getElementById("s_"+k);
-      if(!span) return;
-      span.textContent = (k === sortState.key) ? (sortState.dir === "asc" ? "▲" : "▼") : "";
-    });
-  }
+});
 
-  function renderTable(rows){
-    const tbody = document.getElementById("tbody");
-    document.getElementById("tableCount").textContent = rows.length;
+document.getElementById(
 
-    tbody.innerHTML = rows.map(r=>{
-      const ticketUrl = ZENDESK_BASE + encodeURIComponent(r.ticket_id || "");
-      const status = escapeHtml(r.status_ticket || "");
-      const resolved = r.resolved_at ? escapeHtml(String(r.resolved_at).replace("T"," ").slice(0,19)) : "";
-      const custo = toNumber(r.custo_operacional);
+  'ufDir'
 
-      return `
-        <tr>
-          <td>${escapeHtml(String(r.created_date||"").slice(0,10))}</td>
-          <td><a href="${ticketUrl}" target="_blank">${escapeHtml(r.ticket_id||"")}</a></td>
-          <td>${escapeHtml(r.nf||"")}</td>
-          <td class="right">${fmtBRL.format(toNumber(r.valor))}</td>
-          <td>${escapeHtml(r.motivo_macro||"")}</td>
-          <td>${escapeHtml(r.submotivo||"")}</td>
-          <td><span class="badge">${status}</span></td>
-          <td>${escapeHtml(r.transportador||"")}</td>
-          <td>${resolved}</td>
-          <td class="right">${Number.isFinite(r.sla_days) ? r.sla_days : ""}</td>
-          <td class="right">${custo>0 ? fmtBRL.format(custo) : ""}</td>
-        </tr>
-      `;
-    }).join("");
-  }
+).addEventListener('click',()=>{
 
-  function computeDerivedFields(item){
-    const created = parseDate(item.created_date);
-    const resolved = parseResolvedISO(item.resolved_at);
+  sortDir = sortDir === 'desc'
 
-    let sla = null;
-    if(created && resolved){
-      const d = daysDiff(created, resolved);
-      sla = Number.isFinite(d) && d >= 0 ? d : null;
-    }
+    ? 'asc'
 
-    return {
-      ...item,
-      valor: toNumber(item.valor),
-      custo_operacional: (item.custo_operacional==null ? 0 : toNumber(item.custo_operacional)),
-      sla_days: (sla==null ? null : sla)
-    };
-  }
+    : 'desc';
 
-  function render(){
-    // pega itens do mês
-    const all = (DB.items||[]).map(computeDerivedFields);
-    const monthRows = all.filter(r=>monthKeyFromCreated(r.created_date) === month);
+  document.getElementById(
 
-    // KPIs e gráficos usam base do mês inteiro (sem filtros)
-    applyKPIs(monthRows);
-    applyCharts(monthRows);
-    buildFilterLists(monthRows);
+    'ufDir'
 
-    // tabela: aplica filtros + ordenação
-    const filtered = applyFilters(monthRows);
-    const sorted = sortRows(filtered);
+  ).textContent = sortDir === 'desc'
 
-    currentRows = sorted;
-    setSortIndicators();
-    renderTable(sorted);
-  }
+    ? 'Descendente'
 
-  function hookFilters(){
-    ["fDate","fMin","fMotivo","fSubmotivo","fStatus","fTransp"].forEach(id=>{
-      document.getElementById(id).addEventListener("input", render);
-      document.getElementById(id).addEventListener("change", render);
-    });
+    : 'Ascendente';
 
-    document.querySelectorAll("th[data-key]").forEach(th=>{
-      th.addEventListener("click", ()=>{
-        const k = th.getAttribute("data-key");
-        if(sortState.key === k){
-          sortState.dir = sortState.dir === "asc" ? "desc" : "asc";
-        }else{
-          sortState.key = k;
-          sortState.dir = "desc";
-        }
-        render();
-      });
-    });
-  }
+  applyUFView();
 
-  async function load(){
-    const r = await fetch(`./data.json?v=${Date.now()}`, { cache:"no-store" });
-    DB = await r.json();
+});
 
-    document.getElementById("updatedAt").textContent = DB.updated_at || "—";
+/* ==========================================
+   INICIALIZAÇÃO DO PAINEL
+   ========================================== */
 
-    // Lista de meses a partir dos próprios itens (melhor do que manter months manual)
-    const months = Array.from(new Set((DB.items||[]).map(x=>monthKeyFromCreated(x.created_date)).filter(Boolean)))
-      .sort((a,b)=>a.localeCompare(b));
+load().catch(err=>{
 
-    const sel = document.getElementById("monthSelect");
-    sel.innerHTML = months.map(m => `<option value="${m}">${m}</option>`).join("");
+  document.getElementById(
 
-    // default: último mês
-    month = months.length ? months[months.length-1] : null;
-    if(month) sel.value = month;
+    'updatedAt'
 
-    sel.addEventListener("change", (e)=>{
-      month = e.target.value;
-      // reset filtros
-      document.getElementById("fDate").value = "";
-      document.getElementById("fMin").value = "";
-      document.getElementById("fMotivo").value = "";
-      document.getElementById("fSubmotivo").value = "";
-      document.getElementById("fStatus").value = "";
-      document.getElementById("fTransp").value = "";
-      render();
-    });
+  ).textContent = 'Erro ao carregar dados';
 
-    hookFilters();
-    if(month) render();
-  }
+  console.error(err);
 
-  load();
+});
+
 </script>
+
 </body>
 </html>
-
