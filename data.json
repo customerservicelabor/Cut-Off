@@ -1,5 +1,5 @@
 {
-  "updated_at": "02/12/2026 16:32",
+  "updated_at": "02/12/2026 16:49",
   "kpis": {
     "valor_faturado_dez": 1218110.34,
     "valor_entregue_dez": 17969.92,
@@ -32,42 +32,42 @@
 "regioes": [
     {
       "regiao": "Sudeste",
-      "valor_faturado": 278320.2
-      "valor_entregue": 0
-      "valor_pendente": 278320.2
-      "previsto_dez": 224824.39
+      "valor_faturado": 278320.2,
+      "valor_entregue": 0,
+      "valor_pendente": 278320.2,
+      "previsto_dez": 224824.39,
       "previsto_jan": 0
     }, 
     { 
       "regiao": "Nordeste", 
-      "valor_faturado": 511714.59
-      "valor_entregue": 0
-      "valor_pendente": 511714.59
-      "previsto_dez": 89223.74
+      "valor_faturado": 511714.59,
+      "valor_entregue": 0,
+      "valor_pendente": 511714.59,
+      "previsto_dez": 89223.74,
       "previsto_jan": 0
     }, 
     { 
       "regiao": "Sul", 
-      "valor_faturado": 206692.27
-      "valor_entregue": 17969.92
-      "valor_pendente": 188722.35
-      "previsto_dez": 111843.64
+      "valor_faturado": 206692.27,
+      "valor_entregue": 17969.92,
+      "valor_pendente": 188722.35,
+      "previsto_dez": 111843.64,
       "previsto_jan": 0
     }, 
     { 
       "regiao": "Centro-Oeste", 
-      "valor_faturado": 160137.41
-      "valor_entregue": 0
-      "valor_pendente": 160137.41
-      "previsto_dez": 144613.82
+      "valor_faturado": 160137.41,
+      "valor_entregue": 0,
+      "valor_pendente": 160137.41,
+      "previsto_dez": 144613.82,
       "previsto_jan": 0
     }, 
     { 
       "regiao": "Norte", 
-      "valor_faturado": 61245.87
-      "valor_entregue": 0
-      "valor_pendente": 61245.87
-      "previsto_dez": 12074.24
+      "valor_faturado": 61245.87,
+      "valor_entregue": 0,
+      "valor_pendente": 61245.87,
+      "previsto_dez": 12074.24,
       "previsto_jan": 0
     } 
   ], 
