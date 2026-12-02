@@ -1,5 +1,5 @@
 {
-  "updated_at": "02/12/2026 16:30",
+  "updated_at": "02/12/2026 16:32",
   "kpis": {
     "valor_faturado_dez": 1218110.34,
     "valor_entregue_dez": 17969.92,
@@ -29,48 +29,48 @@
       "nao_entregue": 1875418.72
     }
   ],
-  "regioes": [
+regioes: [
     {
       "regiao": "Sudeste",
-      "valor_faturado": 4591139.14,
-      "valor_entregue": 4218188.48,
-      "valor_pendente": 372950.66,
-      "previsto_dez": 77433.47,
-      "previsto_jan": 294521.88
-    },
-    {
-      "regiao": "Nordeste",
-      "valor_faturado": 3020801.44,
-      "valor_entregue": 2041087.28,
-      "valor_pendente": 979714.16,
-      "previsto_dez": 44006.66,
-      "previsto_jan": 810141.18
-    },
-    {
-      "regiao": "Sul",
-      "valor_faturado": 958573.92,
-      "valor_entregue": 929185.9,
-      "valor_pendente": 29388.02,
-      "previsto_dez": 19509.3,
-      "previsto_jan": 9878.72
-    },
-    {
-      "regiao": "Centro-Oeste",
-      "valor_faturado": 1119041.84,
-      "valor_entregue": 1015699.01,
-      "valor_pendente": 103342.83,
-      "previsto_dez": 23093.4,
-      "previsto_jan": 80249.43
-    },
-    {
-      "regiao": "Norte",
-      "valor_faturado": 1253812.72,
-      "valor_entregue": 863789.67,
-      "valor_pendente": 390023.05,
-      "previsto_dez": 17146.75,
-      "previsto_jan": 236529.75
-    }
-  ],
+      "valor_faturado": 278320.2
+      "valor_entregue": 0
+      "valor_pendente": 278320.2
+      "previsto_dez": 224824.39
+      "previsto_jan": 0
+    }, 
+    { 
+      "regiao": "Nordeste", 
+      "valor_faturado": 511714.59
+      "valor_entregue": 0
+      "valor_pendente": 511714.59
+      "previsto_dez": 89223.74
+      "previsto_jan": 0
+    }, 
+    { 
+      "regiao": "Sul", 
+      "valor_faturado": 206692.27
+      "valor_entregue": 17969.92
+      "valor_pendente": 188722.35
+      "previsto_dez": 111843.64
+      "previsto_jan": 0
+    }, 
+    { 
+      "regiao": "Centro-Oeste", 
+      "valor_faturado": 160137.41
+      "valor_entregue": 0
+      "valor_pendente": 160137.41
+      "previsto_dez": 144613.82
+      "previsto_jan": 0
+    }, 
+    { 
+      "regiao": "Norte", 
+      "valor_faturado": 61245.87
+      "valor_entregue": 0
+      "valor_pendente": 61245.87
+      "previsto_dez": 12074.24
+      "previsto_jan": 0
+    } 
+  ], 
   "uf": [
     { "UF": "SP", "ValorFaturado": 3319414.43, "ValorEntregue": 3125016.92, "Pendente": 194397.51, "PrevDez": 12803.93, "PrevJan": 181593.58 },
     { "UF": "MG", "ValorFaturado": 669563.14, "ValorEntregue": 530575.85, "Pendente": 138987.29, "PrevDez": 59556.59, "PrevJan": 79430.7 },
