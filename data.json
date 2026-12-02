@@ -1,10 +1,10 @@
 {
-  "updated_at": "02/12/2026 16:22",
+  "updated_at": "02/12/2026 16:30",
   "kpis": {
     "valor_faturado_dez": 1218110.34,
     "valor_entregue_dez": 17969.92,
     "nao_expedido": 617560.59,
-    "não_entregue": 58259
+    "nao_entregue": 582579.83
   },
 
 "historico_dezembro": [
