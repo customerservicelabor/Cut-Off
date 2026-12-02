@@ -1,17 +1,18 @@
 {
-  "updated_at": "02/01/2026 12:41",
+  "updated_at": "02/12/2026 16:22",
   "kpis": {
-    "valor_faturado_dez": 10943369.06,
-    "valor_entregue_dez": 9067950.34,
-    "nao_expedido": 262908.18,
-    "nao_entregue": 1612510.54
+    "valor_faturado_dez": 1218110.34,
+    "valor_entregue_dez": 17969.92,
+    "nao_expedido": 617560.59,
+    "não_entregue": 582579.83
   },
-  "historico_dezembro": [
+
+historico_dezembro: [
     {
       "ano": 2022,
       "entregue": 10469569.79,
       "nao_entregue": 5096668.33
-    },
+},
     {
       "ano": 2023,
       "entregue": 10181904.23,
