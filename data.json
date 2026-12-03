@@ -1,10 +1,10 @@
 {
-  "updated_at": "03/12/2026 12:38",
+  "updated_at": "03/12/2026 17:18",
   "kpis": {
-    "valor_faturado_dez": 2438639.52,
-    "valor_entregue_dez": 301243.4,
-    "nao_expedido": 405300.34,
-    "nao_entregue": 1732095.78
+    "valor_faturado_dez": 3045578.21,
+    "valor_entregue_dez": 551411.91,
+    "nao_expedido": 395538.97,
+    "nao_entregue": 2098627.33
   },
 
 "historico_dezembro": [
@@ -32,72 +32,72 @@
 "regioes": [
     {
       "regiao": "Sudeste",
-      "valor_faturado": 847165.24,
-      "valor_entregue": 62732.72,
-      "valor_pendente": 784432.52,
-      "previsto_dez": 595369,
-      "previsto_jan": 9501.95
+      "valor_faturado": 1146258.88,
+      "valor_entregue": 177369.78,
+      "valor_pendente": 968889.100000001,
+      "previsto_dez": 863595.64,
+      "previsto_jan": 0
     }, 
     { 
       "regiao": "Nordeste", 
-      "valor_faturado": 624977.68,
+      "valor_faturado": 767215.94,
       "valor_entregue": 9312.33,
-      "valor_pendente": 615665.35,
-      "previsto_dez": 547893.64,
-      "previsto_jan": 14801.05
+      "valor_pendente": 757903.61,
+      "previsto_dez": 656017.72,
+      "previsto_jan": 26205.87
     }, 
     { 
       "regiao": "Sul", 
-      "valor_faturado": 530960.93,
-      "valor_entregue": 227552.23,
-      "valor_pendente": 303408.7,
-      "previsto_dez": 221702.86,
+      "valor_faturado": 588054.31,
+      "valor_entregue": 363083.68,
+      "valor_pendente": 224970.63,
+      "previsto_dez": 209980.82,
       "previsto_jan": 0
     }, 
     { 
       "regiao": "Centro-Oeste", 
-      "valor_faturado": 272276.85,
+      "valor_faturado": 338023.47,
       "valor_entregue": 0,
-      "valor_pendente": 272276.85,
+      "valor_pendente": 338023.47,
       "previsto_dez": 198006.36,
       "previsto_jan": 0
     }, 
     { 
       "regiao": "Norte", 
-      "valor_faturado": 163258.82,
+      "valor_faturado": 206025.61,
       "valor_entregue": 1646.12,
-      "valor_pendente": 161612.7,
+      "valor_pendente": 204379.49,
       "previsto_dez": 115825.86,
       "previsto_jan": 28995.06
     } 
   ], 
 "uf": [
-{ "UF": "SP", "ValorFaturado":544583.15, "ValorEntregue":1803.92, "Pendente": 542779.23, "PrevDez": 0.00, "PrevJan": 9501.95 },
-{ "UF": "MG", "ValorFaturado":166217.46, "ValorEntregue":0.00, "Pendente": 166217.46, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "PR", "ValorFaturado":385935.92, "ValorEntregue":215368.90, "Pendente": 170567.02, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "RJ", "ValorFaturado":100815.73, "ValorEntregue":60928.80, "Pendente": 39886.93, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "GO", "ValorFaturado":157117.90, "ValorEntregue":0.00, "Pendente": 157117.9, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "BA", "ValorFaturado":261659.47, "ValorEntregue":0.00, "Pendente": 261659.47, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "SP", "ValorFaturado":730486.21, "ValorEntregue":116440.98, "Pendente": 614045.23, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "MG", "ValorFaturado":203697.88, "ValorEntregue":0.00, "Pendente": 203697.88, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "PR", "ValorFaturado":423981.37, "ValorEntregue":309923.82, "Pendente": 114057.55, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "RJ", "ValorFaturado":165078.09, "ValorEntregue":60928.80, "Pendente": 104149.29, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "GO", "ValorFaturado":181907.83, "ValorEntregue":0.00, "Pendente": 181907.83, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "BA", "ValorFaturado":321308.10, "ValorEntregue":0.00, "Pendente": 321308.1, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "RN", "ValorFaturado":51822.03, "ValorEntregue":0.00, "Pendente": 51822.03, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "SC", "ValorFaturado":51275.81, "ValorEntregue":7043.33, "Pendente": 44232.48, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "RS", "ValorFaturado":93749.20, "ValorEntregue":5140.00, "Pendente": 88609.2, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "MA", "ValorFaturado":91736.45, "ValorEntregue":9312.33, "Pendente": 82424.12, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "ES", "ValorFaturado":35548.90, "ValorEntregue":0.00, "Pendente": 35548.9, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "MT", "ValorFaturado":4490.64, "ValorEntregue":0.00, "Pendente": 4490.64, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "SC", "ValorFaturado":63112.65, "ValorEntregue":22253.46, "Pendente": 40859.19, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "RS", "ValorFaturado":100960.29, "ValorEntregue":30906.40, "Pendente": 70053.89, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "MA", "ValorFaturado":120439.93, "ValorEntregue":9312.33, "Pendente": 111127.6, "PrevDez": 0.00, "PrevJan": 12549.77 },
+{ "UF": "ES", "ValorFaturado":46996.70, "ValorEntregue":0.00, "Pendente": 46996.7, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "MT", "ValorFaturado":40225.04, "ValorEntregue":0.00, "Pendente": 40225.04, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "PA", "ValorFaturado":49324.88, "ValorEntregue":0.00, "Pendente": 49324.88, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "DF", "ValorFaturado":88075.31, "ValorEntregue":0.00, "Pendente": 88075.31, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "PE", "ValorFaturado":34531.41, "ValorEntregue":0.00, "Pendente": 34531.41, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "CE", "ValorFaturado":104303.16, "ValorEntregue":0.00, "Pendente": 104303.16, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "PE", "ValorFaturado":41231.29, "ValorEntregue":0.00, "Pendente": 41231.29, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "CE", "ValorFaturado":118790.95, "ValorEntregue":0.00, "Pendente": 118790.95, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "AP", "ValorFaturado":17065.45, "ValorEntregue":0.00, "Pendente": 17065.45, "PrevDez": 0.00, "PrevJan": 17065.45 },
-{ "UF": "PI", "ValorFaturado":18964.70, "ValorEntregue":0.00, "Pendente": 18964.7, "PrevDez": 0.00, "PrevJan": 14801.05 },
+{ "UF": "PI", "ValorFaturado":38802.88, "ValorEntregue":0.00, "Pendente": 38802.88, "PrevDez": 0.00, "PrevJan": 13656.10 },
 { "UF": "AL", "ValorFaturado":1894.73, "ValorEntregue":0.00, "Pendente": 1894.73, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "SE", "ValorFaturado":8255.97, "ValorEntregue":0.00, "Pendente": 8255.97, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "PB", "ValorFaturado":51809.76, "ValorEntregue":0.00, "Pendente": 51809.76, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "AM", "ValorFaturado":61074.46, "ValorEntregue":0.00, "Pendente": 61074.46, "PrevDez": 0.00, "PrevJan": 11929.61 },
+{ "UF": "PB", "ValorFaturado":64670.06, "ValorEntregue":0.00, "Pendente": 64670.06, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "AM", "ValorFaturado":96619.42, "ValorEntregue":0.00, "Pendente": 96619.42, "PrevDez": 0.00, "PrevJan": 11929.61 },
 { "UF": "TO", "ValorFaturado":1646.12, "ValorEntregue":1646.12, "Pendente": 0, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "MS", "ValorFaturado":22593.00, "ValorEntregue":0.00, "Pendente": 22593, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "RO", "ValorFaturado":30459.55, "ValorEntregue":0.00, "Pendente": 30459.55, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "RR", "ValorFaturado":0.00, "ValorEntregue":0.00, "Pendente": 0, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "AC", "ValorFaturado":3688.36, "ValorEntregue":0.00, "Pendente": 3688.36, "PrevDez": 0.00, "PrevJan": 0.00 }
+{ "UF": "MS", "ValorFaturado":27815.29, "ValorEntregue":0.00, "Pendente": 27815.29, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "RO", "ValorFaturado":31650.46, "ValorEntregue":0.00, "Pendente": 31650.46, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "RR", "ValorFaturado":2644.06, "ValorEntregue":0.00, "Pendente": 2644.06, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "AC", "ValorFaturado":7075.22, "ValorEntregue":0.00, "Pendente": 7075.22, "PrevDez": 0.00, "PrevJan": 0.00 }
   ]
 }
