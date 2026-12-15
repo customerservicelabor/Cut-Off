@@ -1,10 +1,10 @@
 {
-  "updated_at": "15/12/2026 10:01",
+  "updated_at": "15/12/2026 13:11",
   "kpis": {
     "valor_faturado_dez": 10448932.34,
-    "valor_entregue_dez": 4851218.2,
+    "valor_entregue_dez": 4928570.93,
     "nao_expedido": 632099.21,
-    "nao_entregue": 4965614.93
+    "nao_entregue": 4888262.2
   },
 
 "historico_dezembro": [
@@ -33,9 +33,9 @@
     {
       "regiao": "Sudeste",
       "valor_faturado": 4752204.63,
-      "valor_entregue": 2888645.34,
-      "valor_pendente": 1863559.29,
-      "previsto_dez": 1529895.02,
+      "valor_entregue": 2958609.87,
+      "valor_pendente": 1793594.76,
+      "previsto_dez": 1459930.49,
       "previsto_jan": 0
     }, 
     { 
@@ -65,24 +65,24 @@
     { 
       "regiao": "Norte", 
       "valor_faturado": 1060864.67,
-      "valor_entregue": 176082.71,
-      "valor_pendente": 884781.96,
-      "previsto_dez": 559445.49,
+      "valor_entregue": 183470.91,
+      "valor_pendente": 877393.76,
+      "previsto_dez": 552057.29,
       "previsto_jan": 242076.07
     } 
   ], 
 "uf": [
 { "UF": "SP", "ValorFaturado":2593242.14, "ValorEntregue":1606136.26, "Pendente": 987105.879999999, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "MG", "ValorFaturado":1072633.06, "ValorEntregue":772664.33, "Pendente": 299968.73, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "MG", "ValorFaturado":1072633.06, "ValorEntregue":780176.79, "Pendente": 292456.27, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "PR", "ValorFaturado":798568.21, "ValorEntregue":603015.40, "Pendente": 195552.81, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "RJ", "ValorFaturado":846296.35, "ValorEntregue":434833.31, "Pendente": 411463.040000001, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "RJ", "ValorFaturado":846296.35, "ValorEntregue":492833.31, "Pendente": 353463.04, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "GO", "ValorFaturado":527886.88, "ValorEntregue":265539.91, "Pendente": 262346.97, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "BA", "ValorFaturado":925786.51, "ValorEntregue":103260.14, "Pendente": 822526.37, "PrevDez": 0.00, "PrevJan": 40627.85 },
 { "UF": "RN", "ValorFaturado":197838.08, "ValorEntregue":20971.16, "Pendente": 176866.92, "PrevDez": 0.00, "PrevJan": 46336.14 },
 { "UF": "SC", "ValorFaturado":384873.11, "ValorEntregue":342105.39, "Pendente": 42767.72, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "RS", "ValorFaturado":312650.87, "ValorEntregue":204008.94, "Pendente": 108641.93, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "MA", "ValorFaturado":275588.22, "ValorEntregue":21294.48, "Pendente": 254293.74, "PrevDez": 0.00, "PrevJan": 109588.05 },
-{ "UF": "ES", "ValorFaturado":240033.08, "ValorEntregue":75011.44, "Pendente": 165021.64, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "ES", "ValorFaturado":240033.08, "ValorEntregue":79463.51, "Pendente": 160569.57, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "MT", "ValorFaturado":137624.47, "ValorEntregue":43466.07, "Pendente": 94158.4, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "PA", "ValorFaturado":622099.89, "ValorEntregue":98176.94, "Pendente": 523922.95, "PrevDez": 0.00, "PrevJan": 168773.67 },
 { "UF": "DF", "ValorFaturado":142301.73, "ValorEntregue":92414.45, "Pendente": 49887.28, "PrevDez": 0.00, "PrevJan": 0.00 },
@@ -96,7 +96,7 @@
 { "UF": "AM", "ValorFaturado":221308.44, "ValorEntregue":39023.04, "Pendente": 182285.4, "PrevDez": 0.00, "PrevJan": 39507.02 },
 { "UF": "TO", "ValorFaturado":20346.90, "ValorEntregue":1646.12, "Pendente": 18700.78, "PrevDez": 0.00, "PrevJan": 4420.54 },
 { "UF": "MS", "ValorFaturado":78631.78, "ValorEntregue":30807.57, "Pendente": 47824.21, "PrevDez": 0.00, "PrevJan": 0.00 },
-{ "UF": "RO", "ValorFaturado":143149.22, "ValorEntregue":33849.75, "Pendente": 109299.47, "PrevDez": 0.00, "PrevJan": 0.00 },
+{ "UF": "RO", "ValorFaturado":143149.22, "ValorEntregue":41237.95, "Pendente": 101911.27, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "RR", "ValorFaturado":2644.06, "ValorEntregue":0.00, "Pendente": 2644.06, "PrevDez": 0.00, "PrevJan": 0.00 },
 { "UF": "AC", "ValorFaturado":7075.22, "ValorEntregue":3386.86, "Pendente": 3688.36, "PrevDez": 0.00, "PrevJan": 0.00 }
   ]
