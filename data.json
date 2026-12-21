@@ -1,5 +1,5 @@
 {
-  "updated_at": "21/12/2026 08:10",
+  "updated_at": "21/12/2026 08:55",
   "kpis": {
     "valor_faturado_dez": 13818224.1,
     "valor_entregue_dez": 8109231.51,
@@ -67,8 +67,8 @@
       "valor_faturado": 1564507.79,
       "valor_entregue": 550854.52,
       "valor_pendente": 1013653.27,
-      "previsto_dez": 466558.32,
-      "previsto_jan": 480105.34
+      "previsto_dez": 263579.32,
+      "previsto_jan": 683084.34
     } 
   ], 
 "uf": [
@@ -84,7 +84,7 @@
 { "UF": "MA", "ValorFaturado":366844.12, "ValorEntregue":151748.84, "Pendente": 215095.28, "PrevDez": 69355.23, "PrevJan": 144665.32 },
 { "UF": "ES", "ValorFaturado":325161.28, "ValorEntregue":154164.85, "Pendente": 170996.43, "PrevDez": 170996.43, "PrevJan": 0.00 },
 { "UF": "MT", "ValorFaturado":189264.15, "ValorEntregue":110502.62, "Pendente": 78761.53, "PrevDez": 45326.00, "PrevJan": 18435.53 },
-{ "UF": "PA", "ValorFaturado":950918.65, "ValorEntregue":254338.03, "Pendente": 696580.62, "PrevDez": 357377.88, "PrevJan": 310206.25 },
+{ "UF": "PA", "ValorFaturado":950918.65, "ValorEntregue":254338.03, "Pendente": 696580.62, "PrevDez": 154398.88, "PrevJan": 513185.25 },
 { "UF": "DF", "ValorFaturado":223065.56, "ValorEntregue":138864.11, "Pendente": 84201.45, "PrevDez": 72383.00, "PrevJan": 0.00 },
 { "UF": "PE", "ValorFaturado":171458.64, "ValorEntregue":58360.93, "Pendente": 113097.71, "PrevDez": 65172.30, "PrevJan": 46217.62 },
 { "UF": "CE", "ValorFaturado":453710.21, "ValorEntregue":78115.62, "Pendente": 375594.59, "PrevDez": 178297.34, "PrevJan": 187424.46 },
