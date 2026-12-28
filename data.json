@@ -1,10 +1,10 @@
 {
-  "updated_at": "23/12/2026 19:02",
+  "updated_at": "28/12/2026 08:12",
   "kpis": {
     "valor_faturado_dez": 18212437.14,
-    "valor_entregue_dez": 10827899.68,
+    "valor_entregue_dez": 10829851.66,
     "nao_expedido": 738593.01,
-    "nao_entregue": 6645944.45
+    "nao_entregue": 6643992.47
   },
 
 "historico_dezembro": [
@@ -33,9 +33,9 @@
     {
       "regiao": "Sudeste",
       "valor_faturado": 8215628.16,
-      "valor_entregue": 5649249.55,
-      "valor_pendente": 2566378.61000001,
-      "previsto_dez": 1643950.89,
+      "valor_entregue": 5651201.53,
+      "valor_pendente": 2564426.63,
+      "previsto_dez": 1641998.91,
       "previsto_jan": 766011.96
     }, 
     { 
@@ -72,7 +72,7 @@
     } 
   ], 
 "uf": [
-{ "UF": "SP", "ValorFaturado":4586633.60, "ValorEntregue":3247099.57, "Pendente": 1339534.03, "PrevDez": 1147440.50, "PrevJan": 88092.44 },
+{ "UF": "SP", "ValorFaturado":4586633.60, "ValorEntregue":3249051.55, "Pendente": 1337582.05, "PrevDez": 1145488.52, "PrevJan": 88092.44 },
 { "UF": "MG", "ValorFaturado":1588762.96, "ValorEntregue":1169609.73, "Pendente": 419153.23, "PrevDez": 162951.88, "PrevJan": 248921.22 },
 { "UF": "PR", "ValorFaturado":1184488.63, "ValorEntregue":931212.20, "Pendente": 253276.43, "PrevDez": 212615.78, "PrevJan": 930.00 },
 { "UF": "RJ", "ValorFaturado":1629097.42, "ValorEntregue":944564.43, "Pendente": 684532.99, "PrevDez": 296373.05, "PrevJan": 360299.01 },
@@ -80,7 +80,7 @@
 { "UF": "BA", "ValorFaturado":1598817.78, "ValorEntregue":814197.63, "Pendente": 784620.15, "PrevDez": 112000.27, "PrevJan": 626675.67 },
 { "UF": "RN", "ValorFaturado":293476.44, "ValorEntregue":41164.44, "Pendente": 252312, "PrevDez": 132587.94, "PrevJan": 119724.06 },
 { "UF": "SC", "ValorFaturado":427665.81, "ValorEntregue":421948.57, "Pendente": 5717.23999999999, "PrevDez": 1702.00, "PrevJan": 3146.64 },
-{ "UF": "RS", "ValorFaturado":442387.48, "ValorEntregue":433568.43, "Pendente": 8819.05000000005, "PrevDez": 2558.76, "PrevJan": 4070.29 },
+{ "UF": "RS", "ValorFaturado":442387.48, "ValorEntregue":433568.43, "Pendente": 8819.04999999999, "PrevDez": 2558.76, "PrevJan": 4070.29 },
 { "UF": "MA", "ValorFaturado":452424.46, "ValorEntregue":178390.17, "Pendente": 274034.29, "PrevDez": 56338.40, "PrevJan": 209801.90 },
 { "UF": "ES", "ValorFaturado":411134.18, "ValorEntregue":287975.82, "Pendente": 123158.36, "PrevDez": 37185.46, "PrevJan": 68699.29 },
 { "UF": "MT", "ValorFaturado":375540.37, "ValorEntregue":162358.26, "Pendente": 213182.11, "PrevDez": 11905.89, "PrevJan": 110059.97 },
